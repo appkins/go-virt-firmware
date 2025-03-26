@@ -1,0 +1,33 @@
+package efi
+
+import (
+	"encoding/binary"
+	"fmt"
+)
+
+// GUID represents a globally unique identifier.
+type GUID [16]byte
+
+// Predefined GUIDs used in EFI firmware.
+var (
+	NvData   = GUID{0x8C, 0xB5, 0xD3, 0xA1, 0xC5, 0xB3, 0x4C, 0xE4, 0xA1, 0xD5, 0xB3, 0xE0, 0xA1, 0xD5, 0xB3, 0xE0}
+	Ffs      = GUID{0xD3, 0xA1, 0xC5, 0xB3, 0x4C, 0xE4, 0xA1, 0xD5, 0xB3, 0xE0, 0xA1, 0xD5, 0xB3, 0xE0, 0x00, 0x00}
+	AuthVars = GUID{0xD3, 0xA1, 0xC5, 0xB3, 0x4C, 0xE4, 0xA1, 0xD5, 0xB3, 0xE0, 0xA1, 0xD5, 0xB3, 0xE0, 0x00, 0x01}
+)
+
+// ParseBin parses a binary representation of a GUID.
+func ParseBin(data []byte, offset int) GUID {
+	var guid GUID
+	copy(guid[:], data[offset:offset+16])
+	return guid
+}
+
+// String returns the string representation of the GUID.
+func (g GUID) String() string {
+	return fmt.Sprintf("%x-%x-%x-%x-%x", g[0:4], g[4:6], g[6:8], g[8:10], g[10:])
+}
+
+// Compare compares two GUIDs for equality.
+func (g GUID) Compare(other GUID) bool {
+	return g == other
+}
